@@ -1,11 +1,14 @@
 import Shimmer from "./Shimmer";
 import { useParams } from "react-router-dom";
 import useFetchMenu from "../Utils/useFetchMenu";
+import {useState} from "react";
+import RestaurantCategory from "./RestaurantCategory";
 
 const RestaurantMenu = () => {
     const { resId } = useParams();
-
     const resInfo = useFetchMenu(resId);
+    const [showIndex, setShowIndex] = useState(0);
+    const dummy="Passing data from higher node to leaf"
 
     if (resInfo === null) return <Shimmer />;
 
@@ -24,14 +27,16 @@ const RestaurantMenu = () => {
                 {cuisines.join(" , ")} - {costForTwoMessage}
             </p>
             <h2>Menu</h2>
-            <ul>
-                {itemCards.map((item) => (
-                    <li key={item.card.info.id}>
-                        {item.card.info.name}- {"Rs."}
-                        {item.card.info.defaultPrice / 100}
-                    </li>
-                ))}
-            </ul>
+            {categories.map((category, index) => (
+                <RestaurantCategory
+                    key={category?.card?.card?.title}
+                    data={category?.card?.card}
+                    showItems={index == showIndex ? true : false}
+                    setShowIndex={() => setShowIndex(index)}
+                    dummy={dummy}
+
+                />
+            ))}
         </div>
     );
 };

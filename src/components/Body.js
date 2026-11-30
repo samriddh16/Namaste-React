@@ -1,8 +1,9 @@
-import RestaurantCard from "./RestaurantCard";
-import { useEffect, useState } from "react";
+import RestaurantCard, {PromotedLabel} from "./RestaurantCard";
+import {useContext, useEffect, useState} from "react";
 import Shimmer from "./Shimmer";
 import { Link } from "react-router-dom";
 import useOnlineStatus from "../Utils/useOnlineStatus";
+import UserContext from "../Utils/userContext";
 
 const Body = () => {
     // console.log("Componenet rerendered");
@@ -10,7 +11,8 @@ const Body = () => {
     const [listOfRestaurants, setListOfRestaurants] = useState([]);
     const [filteredRestaurant, setFilteredRestaurant] = useState([]);
     const [searchText, setSearchText] = useState("");
-
+    const {loggedInUser, setUserName} = useContext(UserContext);
+    const RestaurantCardIsPromoted = PromotedLabel(RestaurantCard);
     useEffect(() => {
         fetchData();
     }, []);
@@ -91,13 +93,25 @@ const Body = () => {
                     </button>
                 </div>
             </div>
+            <div className="search m-4 p-4 flex items-center">
+                <label>UserName : </label>
+                <input
+                    className="border border-black p-2"
+                    value={loggedInUser}
+                    onChange={(e) => setUserName(e.target.value)}
+                />
+            </div>
             <div className="flex flex-wrap items-center ml-32 mr-32 ">
                 {filteredRestaurant.map((restaurant) => (
                     <Link
                         key={restaurant?.info?.id}
                         to={"/restaurants/" + restaurant?.info?.id}
                     >
-                        <RestaurantCard resData={restaurant} />
+                        {restaurant.info.promoted ? (
+                            <RestaurantCardIsPromoted resData={restaurant}/>
+                        ) : (
+                            <RestaurantCard resData={restaurant}/>
+                        )}
                     </Link>
                 ))}
             </div>

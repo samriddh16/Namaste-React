@@ -1,12 +1,13 @@
 import { LOGO_URL } from "../Utils/constant";
-import { useState, useEffect } from "react";
+import {useState, useEffect, useContext} from "react";
 import { Link } from "react-router-dom";
 import useOnlineStatus from "../Utils/useOnlineStatus";
+import userContext from "../Utils/userContext";
 
 const Header = () => {
     const [btnName, setBtnName] = useState("Login");
     // console.log("Header rendered");
-
+    const { loggedInUser } = useContext(userContext);
     const onlineStatus = useOnlineStatus();
 
     //no dependancy aaray => useEffect is called on every render
@@ -59,6 +60,9 @@ const Header = () => {
                         >
                             {btnName}
                         </button>
+                    </li>
+                    <li className="px-4 py-4 font-bold text-green-700 ">
+                        {loggedInUser}
                     </li>
                 </ul>
             </div>

@@ -24,4 +24,17 @@ const RestaurantCard = (props) => {
         </div>
     );
 };
+
+export const PromotedLabel = (RestaurantCard) => {
+    return (props) => {
+        return (
+            <div>
+                <label className="font-bold absolute bg-green-500 text-white rounded-md">
+                    Promoted
+                </label>
+                <RestaurantCard {...props} />
+            </div>
+        );
+    };
+};
 export default RestaurantCard;
