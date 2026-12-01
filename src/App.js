@@ -10,6 +10,8 @@ import RestaurantMenu from "./components/RestaurantMenu";
 import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
 import Contact from "./components/Contact";
 import UserContext from "./Utils/userContext";
+import appStore from "./ReduxStore/appStore";
+import {Provider} from "react-redux";
 
 const Grocery = lazy(() => import("./components/Grocery"));
 
@@ -22,13 +24,15 @@ const AppLayout = () => {
         setUserName(data.name);
     });
     return (
-        <UserContext.Provider value={{ loggedInUser: userName, setUserName }}>
-            <div className="font-serif">
-                <Header />
-                <Outlet />
-                <Footer />
-            </div>
-        </UserContext.Provider>
+        <Provider store={appStore}>
+            <UserContext.Provider value={{ loggedInUser: userName, setUserName }}>
+                <div className="font-serif">
+                    <Header />
+                    <Outlet />
+                    <Footer />
+                </div>
+            </UserContext.Provider>
+        </Provider>
     );
 };
 

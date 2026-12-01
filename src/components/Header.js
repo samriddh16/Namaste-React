@@ -3,12 +3,15 @@ import {useState, useEffect, useContext} from "react";
 import { Link } from "react-router-dom";
 import useOnlineStatus from "../Utils/useOnlineStatus";
 import userContext from "../Utils/userContext";
+import {useSelector} from "react-redux";
 
 const Header = () => {
     const [btnName, setBtnName] = useState("Login");
     // console.log("Header rendered");
     const { loggedInUser } = useContext(userContext);
     const onlineStatus = useOnlineStatus();
+    const cartItems = useSelector((store) => store.cart.items)
+    console.log(cartItems)
 
     //no dependancy aaray => useEffect is called on every render
 
@@ -46,8 +49,8 @@ const Header = () => {
                     <li className="px-4 hover:bg-slate-50 py-4 rounded-xl">
                         <Link to="/grocery">Grocery</Link>
                     </li>
-                    <li className="px-4 hover:bg-slate-50 py-4 rounded-xl">
-                        <Link to="/cart">Cart</Link>
+                    <li className="px-4 hover:bg-slate-50 py-4 rounded-xl font-bold text-xl">
+                        <Link to="/cart"><span>🛒({cartItems.length}🥢)</span></Link>
                     </li>
                     <li>
                         <button
